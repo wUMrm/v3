@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/<new-repo-name>',
+  basePath: '/website-v3',
   typescript: {
     ignoreBuildErrors: true,
   },
