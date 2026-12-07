@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { TopoField } from './topo-field'
+import wumrmLogo from '../public/images/wumrm-logo.png'
 
 export function Hero() {
   return (
@@ -47,10 +48,8 @@ export function Hero() {
         <figure className="mx-auto w-52 md:w-64">
           <div className="border-2 border-border bg-card p-4 shadow-[8px_8px_0_0_var(--primary)]">
             <Image
-              src="/images/wumrm-logo.png"
+              src={wumrmLogo}
               alt="wUMrm logo: a worm coiled around a crimson and white shield bearing a laptop with a skull and crossbones"
-              width={1427}
-              height={1577}
               priority
               className="h-auto w-full"
             />
