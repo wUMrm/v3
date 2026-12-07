@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
+  --color-border: var(--border);
+  --color-ring: var(--primary);
+}
+
+:root {
+  color-scheme: light;
+  /* pale limestone, like freshly dug rock */
+  --background: #e8e5dd;
+  /* deep earth, almost black */
+  --foreground: #1d1915;
+  --card: #f4f2ed;
+  /* soft brick red, from the logo */
+  --primary: #b23a34;
+  --primary-foreground: #f4f2ed;
+  --muted: #d7d3c8;
+  --muted-foreground: #5c554c;
+  /* burrow umber */
+  --accent: #7a5230;
+  /* warm coral, only used on dark surfaces */
+  --glow: #f4907a;
+  --border: #1d1915;
+  --radius: 0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+    background-image: radial-gradient(rgb(29 25 21 / 0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes crawl {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    transform: scale(1.04) rotate(1.5deg);
+  }
+}
+
+.cursor-blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.worm-crawl {
+  stroke-dasharray: 70 930;
+  animation: crawl 16s linear infinite;
+}
+
+.topo-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 28s ease-in-out infinite alternate;
+}
+
+/* Markdown posts (content/posts/*.md) */
+.worm-prose {
+  @apply space-y-6 leading-relaxed;
+}
+.worm-prose h2 {
+  @apply pt-4 text-2xl font-bold;
+}
+.worm-prose h2::before {
+  content: '## ';
+  color: var(--primary);
+}
+.worm-prose h3 {
+  @apply pt-2 text-lg font-bold;
+}
+.worm-prose h3::before {
+  content: '### ';
+  color: var(--accent);
+}
+.worm-prose a {
+  @apply font-bold text-primary underline underline-offset-4 hover:text-accent;
+}
+.worm-prose ul {
+  @apply list-['-_'] space-y-1 pl-6 marker:text-primary;
+}
+.worm-prose ol {
+  @apply list-decimal space-y-1 pl-6 marker:font-bold marker:text-accent;
+}
+.worm-prose img {
+  @apply border-2 border-border;
+}
+.worm-prose hr {
+  @apply border-t-2 border-dashed;
+}
+.worm-prose :not(pre) > code {
+  @apply bg-muted px-1.5 py-0.5 text-[0.9em] font-semibold text-primary;
+}
+.worm-prose pre {
+  @apply overflow-x-auto border-2 border-border bg-foreground p-4 text-sm text-background;
+  box-shadow: 6px 6px 0 0 var(--primary);
+}
+.worm-prose table {
+  @apply w-full border-collapse text-sm;
+}
+.worm-prose th,
+.worm-prose td {
+  @apply border border-border px-3 py-2 text-left align-top;
+}
+.worm-prose th {
+  @apply bg-muted font-bold;
+}
+.worm-prose thead:has(th:empty) {
+  @apply hidden;
+}
+
+/* blockquote = dark terminal window */
+.worm-prose blockquote {
+  @apply space-y-4 border-2 border-border bg-foreground p-4 text-sm text-background/85;
+  box-shadow: 6px 6px 0 0 var(--primary);
+}
+.worm-prose blockquote strong {
+  @apply text-background;
+}
+.worm-prose blockquote > p:first-child strong:first-child {
+  color: var(--glow);
+}
+.worm-prose blockquote a {
+  color: var(--glow);
+}
+.worm-prose blockquote a:hover {
+  @apply text-background;
+}
+.worm-prose blockquote th,
+.worm-prose blockquote td {
+  @apply border-0 border-b border-background/15 px-0 py-1.5 pr-4;
+}
+.worm-prose blockquote td:first-child {
+  @apply whitespace-nowrap text-background/60;
+}
+
+/* syntax highlighting inside dark code blocks */
+.hljs-comment,
+.hljs-quote {
+  color: #9a8f82;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-type {
+  color: var(--glow);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-template-variable {
+  color: #e6c39a;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f2b8a8;
+}
+.hljs-title,
+.hljs-function,
+.hljs-section {
+  color: #f4f2ed;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .worm-crawl,
+  .topo-breathe {
+    animation: none;
+  }
+}
