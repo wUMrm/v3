@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/website-v3',
+  basePath: '/v3',
+  assetPrefix: '/v3/',
   typescript: {
     ignoreBuildErrors: true,
   },
